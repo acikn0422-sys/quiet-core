@@ -1,0 +1,27 @@
+/* Public Widget Theme API 1.0; aliases resolve at each widget boundary. */
+.qc-widget {
+  --qc-widget-bg: var(--qc-surface);
+  --qc-widget-text: var(--qc-text-primary);
+  --qc-widget-muted: var(--qc-text-muted);
+  --qc-widget-accent: var(--qc-accent);
+  --qc-widget-border: var(--qc-border-subtle);
+  --qc-widget-focus: var(--qc-focus);
+  --qc-widget-radius: var(--qc-radius-md);
+  --qc-widget-padding: var(--qc-panel-padding);
+  --qc-widget-gap: var(--qc-panel-gap);
+  --qc-widget-font: var(--qc-font-ui);
+  --qc-widget-font-mono: var(--qc-font-mono);
+  --qc-widget-font-size: var(--qc-text-body-size);
+  --qc-widget-line-height: var(--qc-leading-body);
+  color: var(--qc-widget-text);
+  background: var(--qc-widget-bg);
+  font-family: var(--qc-widget-font);
+  font-size: var(--qc-widget-font-size);
+  line-height: var(--qc-widget-line-height);
+  border: var(--qc-border-width) solid var(--qc-widget-border);
+  border-radius: var(--qc-widget-radius);
+  padding: var(--qc-widget-padding);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qc-widget :focus-visible { outline-color: var(--qc-widget-focus); }

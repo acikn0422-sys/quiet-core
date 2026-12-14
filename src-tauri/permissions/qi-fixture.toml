@@ -1,0 +1,5 @@
+# Unassigned in production. Only examples/qi_native.rs grants this at runtime.
+[[permission]]
+identifier = "qi-fixture"
+description = "Opt-in native integration fixture commands; absent from the production handler."
+commands.allow = ["qi_fixture_observe", "qi_fixture_action", "qi_fixture_publish", "qi_fixture_finish"]

@@ -1,0 +1,20 @@
+html { color-scheme: dark; color: var(--qc-text-primary); background: var(--qc-bg-app); font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+/* Outline does not change geometry or intercept pointers. Keep native range appearance. */
+:where(button, input, select, textarea, summary, a[href], [tabindex]):focus-visible {
+  outline: var(--qc-focus-width) solid var(--qc-focus);
+  outline-offset: var(--qc-focus-offset);
+}
+button:active:not(:disabled):not(.title-button):not(.artwork-select) { background-color: var(--qc-surface-pressed); }
+button:disabled { cursor: not-allowed; opacity: var(--qc-disabled-opacity); }
+[aria-busy="true"] { opacity: var(--qc-loading-opacity); }
+/* Existing states retain aria-current/pressed, disabled and textual feedback.
+   No spinner, animation, hitbox, scrollbar or pointer-event reset here. */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+}
+
+/* Non-color cues without changing box geometry. */
+button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; }
+.song-table tr.selected .title-button { text-decoration: underline; text-underline-offset: .2em; }

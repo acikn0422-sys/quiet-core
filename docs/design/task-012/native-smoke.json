@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "shell and persistent player mounted",
+    "all indexed includes offline tracks",
+    "missing rows visibly unavailable",
+    "100-row first page",
+    "full context queue starts at 150, not the page",
+    "initial mute retained after library replacement",
+    "pause freezes backend clock",
+    "pause seek resume reuses session"
+  ],
+  "error": "Error: Timed out: album grid",
+  "passed": false,
+  "sourceRate": 48000,
+  "warnings": []
+}

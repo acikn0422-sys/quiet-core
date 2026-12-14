@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quiet-core:widget-layout:v1",
+  "title": "Quiet Core Widget Preferences v1",
+  "description": "UI preferences only. Cross-record unique IDs, registered slots and sidebar capacity are enforced by normalizeWidgetPreferences.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "widgets"],
+  "properties": {
+    "version": { "const": 1 },
+    "activeWidgetId": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$" },
+    "activeTab": { "enum": ["queue", "widgets"] },
+    "widgets": {
+      "type": "array", "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "enabled", "slot", "order"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$" },
+          "enabled": { "type": "boolean" },
+          "slot": { "enum": ["sidebar.bottom", "right.panel"] },
+          "order": { "type": "integer", "minimum": 0, "maximum": 10000 }
+        }
+      }
+    }
+  }
+}

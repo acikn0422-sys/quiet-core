@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>012-B Widget theme specimen — not runtime</title>
+<link rel="stylesheet" href="../../../src/styles/index.css">
+<style>
+body { overflow: auto; padding: var(--qc-space-6); }
+.example-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: var(--qc-space-4); }
+.example { margin: 0; }
+.example h2 { font-size: var(--qc-text-heading3-size); line-height: var(--qc-leading-heading); letter-spacing: normal; }
+.example .metadata { color: var(--qc-widget-muted); }
+.example .track { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.example .numbers { font-family: var(--qc-widget-font-mono); font-variant-numeric: tabular-nums; }
+.example .accent { color: var(--qc-widget-accent); }
+.example .actions { display: flex; flex-wrap: wrap; gap: var(--qc-widget-gap); }
+.example.compact { --qc-widget-padding: var(--qc-space-2); }
+</style>
+<h1>Widget Theme API 1.0</h1><p>Static CSS specimen. Synthetic text only; no WidgetHost, registry or player API.</p>
+<div class="example-grid">
+<section class="qc-widget example" aria-label="Default widget theme"><h2>Default theme · 中英日</h2>
+<strong class="track" title="妄想感傷代償連盟">妄想感傷代償連盟</strong><p class="metadata">アンノウン・マザーグース</p><span class="track" title="グリーンライツ・セレナーデ — very long synthetic album title">グリーンライツ・セレナーデ — very long synthetic album title</span><p class="numbers">01:23 / 04:56 · 48,000 Hz</p><p class="accent">● Selected sample</p><div class="actions"><button>Focus sample</button><button disabled>Unavailable</button></div></section>
+<section class="qc-widget example compact" aria-label="Compact theme override"><h2>Compact override</h2><p class="metadata">Uses the same inherited palette and public padding alias.</p><label>Example input<input placeholder="中英日 text"></label><button aria-pressed="true">Enabled sample</button></section>
+</div></html>

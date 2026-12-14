@@ -1,0 +1,90 @@
+/* 012-D: Library-only presentation, using the accepted 012-B semantic contract. */
+.library-browser { container-type: inline-size; }
+.library-browser [hidden] { display: none; }
+/* Keep native inputs and selection menus, including their keyboard behaviour. */
+.filters { gap: var(--qc-space-2); }
+.filters label { color: var(--qc-text-muted); font-size: var(--qc-text-caption-size); }
+.filter-select, .filter-input { display: flex; position: relative; align-items: center; margin-top: var(--qc-space-1); }
+.filters :is(select, input, .sort-direction) {
+  height: var(--qc-search-min-height); margin: 0; background: var(--qc-surface);
+  border: 1px solid var(--qc-border-subtle); border-radius: var(--qc-radius-control);
+  color: var(--qc-text-primary); font-size: var(--qc-text-control-size);
+}
+.filters :is(select, input, .sort-direction):hover { border-color: var(--qc-border-control); }
+.filters input { width: 100%; padding-inline: var(--qc-space-8) var(--qc-space-2); }
+.filters input::placeholder { color: var(--qc-text-muted); }
+.filters select { appearance: none; padding-inline: var(--qc-space-3) var(--qc-space-8); }
+.filter-select svg, .filter-input svg { position: absolute; pointer-events: none; color: var(--qc-text-muted); }
+.filter-select svg { right: var(--qc-space-2); }
+.filter-input svg { left: var(--qc-space-2); }
+.filters .sort-direction { display: grid; place-items: center; width: var(--qc-search-min-height); padding: 0; }
+/* Space for both queue controls is reserved in every row. */
+.library-browser .song-table-scroll { overflow: visible; }
+.library-browser .song-table { min-width: 0; }
+.library-browser .song-table th:nth-child(3) { width: 66px; }
+.library-browser .song-table th:nth-child(4) { width: 84px; }
+.library-browser .song-table td { height: var(--qc-song-row-min-height); padding: var(--qc-space-2) 6px; }
+.library-browser .song-table tbody tr:not(.recent-month):hover { background: var(--qc-surface-hover); }
+.library-browser .song-table tr[aria-current="true"] { background: var(--qc-surface-active); }
+.library-browser .song-table tr.selected td:first-child { box-shadow: inset 2px 0 var(--qc-border-control); }
+.title-line { display: flex; align-items: center; min-width: 0; gap: var(--qc-space-2); }
+.library-browser .title-button { font-size: var(--qc-text-body-size); line-height: var(--qc-leading-body); color: var(--qc-text-primary); }
+.library-browser .song-table tr[aria-current="true"] .title-button { color: var(--qc-accent); }
+.library-browser .text-stack > span { font-size: var(--qc-text-secondary-size); }
+.library-browser .text-stack { flex: 1; gap: 0; }
+.title-line .track-status { display: inline-flex; align-items: end; flex: none; gap: 2px; height: 13px; color: var(--qc-accent); }
+.track-status i { width: 2px; height: 7px; background: currentColor; border-radius: 1px; transform-origin: bottom; }
+.track-status i:nth-last-child(2) { height: 12px; animation-delay: -480ms; }
+.track-status i:last-child { height: 9px; animation-delay: -240ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .track-status[data-state="playing"] i {
+    animation-name: library-equalizer;
+    animation-duration: 690ms;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+}
+@keyframes library-equalizer { to { transform: scaleY(.35); } }
+.track-number { font-variant-numeric: tabular-nums; }
+.artwork-play { position: relative; display: grid; flex: 0 0 var(--qc-artwork-thumb-size); padding: 0; border: 0; border-radius: var(--qc-radius-sm); }
+.artwork-play .library-cover { width: var(--qc-artwork-thumb-size); height: var(--qc-artwork-thumb-size); border-radius: inherit; }
+.artwork-overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit;
+  background: var(--qc-overlay-backdrop); color: var(--qc-text-primary); opacity: 0;
+  transition: opacity var(--qc-motion-duration) var(--qc-motion-easing);
+}
+.artwork-play:is(:hover,:focus-visible):enabled .artwork-overlay { opacity: 1; }
+.library-browser .row-actions {
+  justify-content: end; opacity: 0; pointer-events: none;
+  transition: opacity var(--qc-motion-duration) var(--qc-motion-easing);
+}
+.library-browser tr:is(:hover,:focus-within) .row-actions { opacity: 1; pointer-events: auto; }
+.library-browser .row-actions button {
+  display: grid; place-items: center; width: var(--qc-control-min-height); height: var(--qc-control-min-height);
+  padding: 0; border: 0; background: transparent; color: var(--qc-text-secondary);
+}
+.library-browser .row-actions button:hover:enabled { color: var(--qc-text-primary); background: var(--qc-surface); }
+.library-browser .album-grid { grid-template-columns: repeat(auto-fill, minmax(min(165px, 100%), 1fr)); gap: var(--qc-space-5); }
+.library-browser .album-card { padding: var(--qc-space-2); border-radius: var(--qc-radius-md); }
+.library-browser .album-card strong { font-size: var(--qc-text-body-size); font-weight: var(--qc-weight-medium); }
+.library-browser .album-card:hover, .library-browser .album-card:focus-visible { background: var(--qc-surface-hover); }
+.library-browser .library-placeholder { display: grid; place-items: center; }
+.library-browser .album-heading .library-cover { width: 160px; height: 160px; flex-basis: 160px; border-radius: var(--qc-radius-md); }
+.library-browser .artist-initial { color: var(--qc-text-secondary); border-radius: var(--qc-radius-sm); }
+.library-browser .artist-list button:hover { background: var(--qc-surface-hover); }
+.library-state { padding: var(--qc-space-6); background: var(--qc-surface); border-radius: var(--qc-radius-md); }
+.library-browser .recent-month th { padding-top: var(--qc-space-6); color: var(--qc-text-primary); font-size: var(--qc-text-secondary-size); }
+@media (hover: none), (pointer: coarse) {
+  .library-browser .row-actions { opacity: 1; pointer-events: auto; }
+  .artwork-play:enabled .artwork-overlay { opacity: 1; }
+}
+@container (max-width: 620px) {
+  .library-browser .song-table th:nth-child(2), .library-browser .album-cell { display: none; }
+  .library-browser .artist-list button { flex-wrap: wrap; }
+  .library-browser .artist-list small { white-space: normal; }
+}
+@container (max-width: 360px) {
+  .library-browser .song-table th:nth-child(3), .library-browser .duration { display: none; }
+  .library-browser .album-heading { align-items: start; flex-direction: column; }
+}

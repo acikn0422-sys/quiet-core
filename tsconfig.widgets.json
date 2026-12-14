@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src", "scripts/widget_contract.typecheck.ts", "scripts/task012_c_runtime_tests.tsx", "scripts/task012_c_widget_smoke.ts", "scripts/task012_c_ui_smoke.ts"],
+  "references": []
+}

@@ -1,0 +1,127 @@
+/* Design System Foundation 1.0. Palette is private; use semantic roles. */
+:root {
+  --qc-neutral-950: #151619;
+  --qc-neutral-900: #18191C;
+  --qc-neutral-850: #1C1D21;
+  --qc-neutral-800: #222328;
+  --qc-neutral-750: #26272D;
+  --qc-neutral-700: #292A30;
+  --qc-neutral-650: #2C2D33;
+  --qc-neutral-600: #303139;
+  --qc-neutral-500: #36373D;
+  --qc-neutral-400: #80828C;
+  --qc-neutral-300: #9B9CA4;
+  --qc-neutral-200: #A2A3AB;
+  --qc-neutral-100: #E8E6E2;
+  --qc-gold-400: #B8A06A;
+  --qc-gold-200: #D8BF84;
+  --qc-gold-950: #302D25;
+  --qc-pink-300: #B69AAB;
+  --qc-red-300: #F4A49C;
+  --qc-green-300: #9ACBA8;
+  --qc-blue-300: #A3C5EF;
+  --qc-bg-app: var(--qc-neutral-900);
+  --qc-bg-sidebar: var(--qc-neutral-950);
+  --qc-surface: var(--qc-neutral-800);
+  --qc-surface-player: var(--qc-neutral-850);
+  --qc-surface-elevated: var(--qc-neutral-700);
+  --qc-surface-hover: var(--qc-neutral-700);
+  --qc-surface-pressed: var(--qc-neutral-600);
+  --qc-surface-selected: var(--qc-neutral-750);
+  --qc-surface-active: var(--qc-gold-950);
+  --qc-surface-placeholder: var(--qc-neutral-650);
+  --qc-text-primary: var(--qc-neutral-100);
+  --qc-text-secondary: var(--qc-neutral-200);
+  --qc-text-muted: var(--qc-neutral-300);
+  --qc-border-subtle: var(--qc-neutral-500);
+  --qc-border-divider: var(--qc-neutral-700);
+  --qc-border-control: var(--qc-neutral-400);
+  --qc-accent: var(--qc-gold-400);
+  --qc-accent-soft: var(--qc-gold-200);
+  --qc-decoration-sakura: var(--qc-pink-300);
+  --qc-focus: var(--qc-gold-400);
+  --qc-status-info: var(--qc-blue-300);
+  --qc-status-success: var(--qc-green-300);
+  --qc-status-warning: var(--qc-gold-200);
+  --qc-status-error: var(--qc-red-300);
+  --qc-overlay-backdrop: #0008;
+  --qc-overlay-drop: #151619ed;
+  --qc-font-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK JP", "Noto Sans CJK SC", system-ui, sans-serif;
+  --qc-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Hiragino Sans", "PingFang SC", monospace;
+  --qc-weight-regular: 400;
+  --qc-weight-medium: 500;
+  --qc-weight-semibold: 600;
+  --qc-weight-bold: 700;
+  --qc-text-display-size: 30px;
+  --qc-text-heading1-size: 26px;
+  --qc-text-heading2-size: 20px;
+  --qc-text-heading3-size: 16px;
+  --qc-text-body-size: 14px;
+  --qc-text-secondary-size: 12px;
+  --qc-text-caption-size: 11px;
+  --qc-text-mono-size: 12px;
+  --qc-leading-heading: 1.25;
+  --qc-leading-body: 1.5;
+  --qc-leading-relaxed: 1.6;
+  /* Existing dense shell metrics retained until C/E; not new typography roles. */
+  --qc-text-page-title-size: 28px;
+  --qc-text-section-size: 15px;
+  --qc-text-control-size: 13px;
+  --qc-text-micro-size: 10px;
+  --qc-text-brand-size: 18px;
+  --qc-text-brand-caption-size: 9px;
+  --qc-text-drop-size: 22px;
+  --qc-space-1: 4px;
+  --qc-space-2: 8px;
+  --qc-space-3: 12px;
+  --qc-space-4: 16px;
+  --qc-space-5: 20px;
+  --qc-space-6: 24px;
+  --qc-space-8: 32px;
+  --qc-space-10: 40px;
+  --qc-space-12: 48px;
+  --qc-radius-xs: 4px;
+  --qc-radius-sm: 6px;
+  --qc-radius-md: 10px;
+  --qc-radius-lg: 14px;
+  --qc-radius-xl: 18px;
+  --qc-radius-pill: 999px;
+  --qc-border-width: 1px;
+  --qc-elevation-popover: 0 8px 24px #0006;
+  --qc-focus-width: 2px;
+  --qc-focus-offset: 3px;
+  --qc-disabled-opacity: .48;
+  --qc-loading-opacity: 1;
+  --qc-motion-duration: 120ms;
+  --qc-motion-easing: ease-out;
+  --qc-nav-row-min-height: 36px;
+  --qc-song-row-min-height: 59px;
+  --qc-artwork-thumb-size: 38px;
+  --qc-artwork-player-size: 52px;
+  --qc-control-min-height: 32px;
+  --qc-search-min-height: 35px;
+  --qc-panel-padding: var(--qc-space-4);
+  --qc-panel-gap: var(--qc-space-3);
+  --qc-density-library-gap: var(--qc-space-2);
+  --qc-density-now-playing-gap: var(--qc-space-6);
+}
+/* Main window theme. The floating Island inherits the foundation from :root. */
+.library-shell {
+  --qc-bg-sidebar: #111315;
+  --qc-bg-app: #191B1E;
+  --qc-surface: #222428;
+  --qc-surface-player: var(--qc-surface);
+  --qc-surface-hover: #2B2D31;
+  --qc-surface-elevated: var(--qc-surface-hover);
+  --qc-surface-selected: var(--qc-surface-hover);
+  /* 8% warm gold over the opaque content surface. */
+  --qc-surface-active: #262624;
+  --qc-border-subtle: #303236;
+  --qc-border-divider: #25272A;
+  --qc-artwork-thumb-size: 40px;
+  --qc-search-min-height: 36px;
+  --qc-radius-control: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --qc-motion-duration: 0ms; }
+}

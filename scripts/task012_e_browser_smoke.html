@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Quiet Core — synthetic player checks</title>
+    <script>
+      window.addEventListener('error', event => {
+        const errors = JSON.parse(document.documentElement.dataset.runtimeErrors || '[]');
+        errors.push({message:event.message, source:event.filename, stack:event.error?.stack || null});
+        document.documentElement.dataset.runtimeErrors = JSON.stringify(errors);
+      });
+      window.addEventListener('unhandledrejection', event => {
+        const errors = JSON.parse(document.documentElement.dataset.runtimeErrors || '[]');
+        errors.push({message:String(event.reason), source:'unhandledrejection', stack:event.reason?.stack || null});
+        document.documentElement.dataset.runtimeErrors = JSON.stringify(errors);
+      });
+    </script>
+  </head>
+  <body><div id="report" role="status">Running synthetic browser checks…</div><script type="module" src="./task012_e_browser_smoke.ts"></script></body>
+</html>

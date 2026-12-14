@@ -1,0 +1,12 @@
+/* No remote fonts; preserve dense shell line boxes during migration. */
+body { font-family: var(--qc-font-ui); font-size: var(--qc-text-body-size); }
+button, input, select, textarea { font: inherit; }
+code, pre, .qc-mono { font-family: var(--qc-font-mono); font-variant-numeric: tabular-nums; }
+.playback-times, .duration { font-variant-numeric: tabular-nums; }
+.qc-type-display { font-size: var(--qc-text-display-size); line-height: var(--qc-leading-heading); }
+.qc-type-heading1 { font-size: var(--qc-text-heading1-size); line-height: var(--qc-leading-heading); }
+.qc-type-heading2 { font-size: var(--qc-text-heading2-size); line-height: var(--qc-leading-heading); }
+.qc-type-heading3 { font-size: var(--qc-text-heading3-size); line-height: var(--qc-leading-heading); }
+.qc-type-body { font-size: var(--qc-text-body-size); line-height: var(--qc-leading-body); }
+.qc-type-secondary { font-size: var(--qc-text-secondary-size); line-height: var(--qc-leading-body); }
+.qc-type-caption { font-size: var(--qc-text-caption-size); line-height: var(--qc-leading-body); }
